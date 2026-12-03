@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🎓 Smart Campus</div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#services">Services</a>
+    </nav>
+    <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙 Dark Mode</button>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- Card 1: Campus Events -->
+    <section class="card-container">
+      <article class="card">
+        <h2>Campus Events</h2>
+        <p>Annual Tech Fest starts this Friday at the Main Auditorium.</p>
+        <span class="badge urgent">Registration Closing Soon</span>
+      </article>
+    </section>
+
+    <!-- Card 2: Student Clubs -->
+    <section class="card-container">
+      <article class="card">
+        <h2>Student Clubs</h2>
+        <p>Join the Robotics, Coding, or Debate clubs this semester.</p>
+        <button class="btn">Explore Clubs</button>
+      </article>
+    </section>
+
+    <!-- Card 3: Announcements -->
+    <section class="card-container">
+      <article class="card">
+        <h2>Announcements</h2>
+        <p>Library hours extended until midnight during exam week.</p>
+      </article>
+    </section>
+
+    <!-- Card 4: Campus Services -->
+    <section class="card-container">
+      <article class="card">
+        <h2>Campus Services</h2>
+        <p>Check shuttle bus schedules, cafeteria menus, and IT helpdesk.</p>
+        <button class="btn">View Services</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

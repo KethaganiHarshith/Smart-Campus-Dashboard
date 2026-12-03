@@ -1,0 +1,257 @@
+/* =========================================
+   1. DESIGN TOKENS & THEMING (Light & Dark)
+   ========================================= */
+:root {
+  /* Color Tokens - Light Mode (Default) */
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg-color: #f1f5f9;
+  --card-bg: #ffffff;
+  --text-color: #0f172a;
+  --muted-text: #475569;
+  --border-color: #cbd5e1;
+  --urgent-color: #ef4444;
+  --urgent-bg: #fef2f2;
+
+  /* Spacing & Radius Tokens */
+  --space-sm: 0.75rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --radius-md: 12px;
+
+  /* Shadow Tokens */
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 10px 20px rgba(15, 23, 42, 0.12);
+}
+
+/* Dark Mode Variable Overrides */
+[data-theme="dark"] {
+  --primary-color: #60a5fa;
+  --primary-hover: #93c5fd;
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-color: #f8fafc;
+  --muted-text: #94a3b8;
+  --border-color: #334155;
+  --urgent-color: #f87171;
+  --urgent-bg: rgba(239, 68, 68, 0.15);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   2. GLOBAL RESET & SMOOTH THEME TRANSITIONS
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   3. HEADER & NAVIGATION
+   ========================================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted-text);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary-color);
+}
+
+.theme-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.03);
+}
+
+/* =========================================
+   4. DASHBOARD LAYOUT & CONTAINER QUERIES
+   ========================================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+.welcome-banner {
+  margin-bottom: var(--space-lg);
+}
+
+.welcome-banner p {
+  color: var(--muted-text);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-md);
+}
+
+/* Define Container Context for @container queries */
+.card-container {
+  container-type: inline-size;
+}
+
+/* =========================================
+   5. CARDS, :has() SELECTOR & ANIMATIONS
+   ========================================= */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-sm);
+  animation: cardEntrance 0.5s ease forwards;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover Interaction */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Modern :has() Selector: Highlight cards containing an .urgent badge */
+.card:has(.urgent) {
+  border-left: 5px solid var(--urgent-color);
+  background-color: var(--urgent-bg);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+}
+
+.badge.urgent {
+  background-color: var(--urgent-color);
+  color: #ffffff;
+  border-color: var(--urgent-color);
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  color: var(--muted-text);
+  font-size: 0.95rem;
+}
+
+.btn {
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* Container Query: Switch card layout to horizontal when container is >= 450px wide */
+@container (min-width: 450px) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .card-action {
+    flex-shrink: 0;
+  }
+}
+
+/* =========================================
+   6. ACCESSIBILITY: REDUCED MOTION
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card:hover,
+  .btn:hover,
+  .theme-btn:hover {
+    transform: none !important;
+  }
+}
